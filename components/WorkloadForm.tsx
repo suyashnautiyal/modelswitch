@@ -40,24 +40,21 @@ function emptyLine(): WorkloadLine {
 
 export default function WorkloadForm() {
   const router = useRouter()
-  const [lines, setLines] = useState<WorkloadLine[]>([])
+  const [lines, setLines] = useState<WorkloadLine[]>(() => {
+    if (typeof window === 'undefined') return [emptyLine()]
+    const saved = localStorage.getItem('modelswitch_workload')
+    if (!saved) return [emptyLine()]
+    try {
+      const parsed = JSON.parse(saved)
+      return parsed.length ? parsed : [emptyLine()]
+    } catch {
+      return [emptyLine()]
+    }
+  })
   const [intakeText, setIntakeText] = useState('')
   const [parsing, setParsing] = useState(false)
   const [parseError, setParseError] = useState('')
   const [submitting, setSubmitting] = useState(false)
-
-  // Persist form state across reloads
-  useEffect(() => {
-    const saved = localStorage.getItem('modelswitch_workload')
-    let initial: WorkloadLine[] = [emptyLine()]
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved)
-        initial = parsed.length ? parsed : [emptyLine()]
-      } catch {}
-    }
-    setLines(initial)
-  }, [])
 
   useEffect(() => {
     localStorage.setItem('modelswitch_workload', JSON.stringify(lines))
