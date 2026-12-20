@@ -9,13 +9,13 @@ A free tool that tells you exactly how much you're overpaying for LLM APIs — a
 ## Screenshots
 
 ### Home — Workload Input Form
-![Home page with workload form](https://trymodelswitch.vercel.app/screenshot-form.png)
+![Home page with workload form](public/screenshots/screenshot-form.png)
 
 ### Report — Cost Analysis
-![Report page showing savings](https://trymodelswitch.vercel.app/screenshot-report.png)
+![Report page showing savings](public/screenshots/screenshot-report.png)
 
 ### Report — Per-workload Breakdown & Shareable URL
-![Per-workload breakdown](https://trymodelswitch.vercel.app/screenshot-breakdown.png)
+![Per-workload breakdown](public/screenshots/screenshot-breakdown.png)
 
 ---
 
