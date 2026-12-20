@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import type { ReportResult } from '@/lib/cost-engine'
 
 function fmt(n: number) {
@@ -43,7 +44,7 @@ export default function ReportView({ result, reportId }: { result: ReportResult;
 
         {/* Header */}
         <div className="text-center mb-12">
-          <a href="/" className="text-zinc-500 hover:text-zinc-300 text-sm mb-6 inline-block">← Analyze another workload</a>
+          <Link href="/" className="text-zinc-500 hover:text-zinc-300 text-sm mb-6 inline-block">← Analyze another workload</Link>
           <h1 className="text-3xl font-bold text-white mb-2">Your Cost Analysis</h1>
         </div>
 

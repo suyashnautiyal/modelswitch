@@ -49,16 +49,14 @@ export default function WorkloadForm() {
   // Persist form state across reloads
   useEffect(() => {
     const saved = localStorage.getItem('modelswitch_workload')
+    let initial: WorkloadLine[] = [emptyLine()]
     if (saved) {
       try {
         const parsed = JSON.parse(saved)
-        setLines(parsed.length ? parsed : [emptyLine()])
-      } catch {
-        setLines([emptyLine()])
-      }
-    } else {
-      setLines([emptyLine()])
+        initial = parsed.length ? parsed : [emptyLine()]
+      } catch {}
     }
+    setLines(initial)
   }, [])
 
   useEffect(() => {

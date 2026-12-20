@@ -205,7 +205,7 @@ function calculateLine(line: WorkloadLine): LineResult {
 
   // Build reason
   const isSameModel = recommendedModel.id === currentModel.id
-  let reason = isSameModel
+  const reason = isSameModel
     ? `Already on the best model for this task. Savings come from caching and batch pricing.`
     : `Switch to ${recommendedModel.name} (${recommendedModel.provider}) — same quality tier for ${line.taskType} at a lower price.`
 
