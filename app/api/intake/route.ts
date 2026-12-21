@@ -112,7 +112,9 @@ export async function POST(req: NextRequest) {
     const content = data.choices?.[0]?.message?.content
     if (!content) throw new Error('Empty response from AI')
 
+    console.log('Groq raw content:', content)
     const parsed = JSON.parse(content)
+    console.log('Parsed JSON:', JSON.stringify(parsed))
     const validated = ResponseSchema.parse(parsed)
 
     return NextResponse.json(validated)
