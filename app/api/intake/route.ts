@@ -102,7 +102,11 @@ export async function POST(req: NextRequest) {
       signal: AbortSignal.timeout(10_000),
     })
 
-    if (!response.ok) throw new Error('AI service error')
+    if (!response.ok) {
+      const errText = await response.text()
+      console.error('Groq error:', response.status, errText)
+      throw new Error('AI service error')
+    }
 
     const data = await response.json()
     const content = data.choices?.[0]?.message?.content
