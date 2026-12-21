@@ -44,7 +44,7 @@ Rules:
 - tagging/classification jobs → taskType "classification"
 - Return ONLY the JSON object, no markdown, no explanation`
 
-// Simple in-memory rate limit: 5 requests per IP per hour
+// Simple in-memory rate limit: 50 requests per IP per hour
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
 
 function checkRateLimit(ip: string): boolean {
@@ -54,7 +54,7 @@ function checkRateLimit(ip: string): boolean {
     rateLimitMap.set(ip, { count: 1, resetAt: now + 3600_000 })
     return true
   }
-  if (entry.count >= 5) return false
+  if (entry.count >= 50) return false
   entry.count++
   return true
 }
